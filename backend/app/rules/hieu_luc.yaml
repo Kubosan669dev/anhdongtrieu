@@ -1,0 +1,106 @@
+# Danh mục văn bản đã hết hiệu lực mà cấp xã, phường hay còn viện dẫn nhầm
+#
+# ============================================================================
+# ĐỌC KỸ TRƯỚC KHI SỬA
+# ============================================================================
+#
+# File này là NGOẠI LỆ có kiểm soát của một nguyên tắc quan trọng: máy không
+# được tự kết luận một văn bản còn hay hết hiệu lực.
+#
+# Ngoại lệ được phép vì mỗi mục ở đây KHÔNG phải máy suy ra, mà là dữ kiện
+# do người tra và ghi lại, kèm căn cứ dẫn được. Trường `can_cu_ket_luan` là
+# bắt buộc: nó phải chỉ ra chính điều khoản đã bãi bỏ văn bản kia. Mục nào
+# không dẫn được căn cứ thì KHÔNG được đưa vào đây.
+#
+# Vì sao làm bằng tay thay vì thu thập tự động: nguồn duy nhất công bố trạng
+# thái hiệu lực là vbpl.vn của Bộ Tư pháp, và trang đó chặn truy cập tự động
+# (HTTP 403). Ta tôn trọng việc chặn đó. Xem README, mục "Kho văn bản pháp
+# luật".
+#
+# Cách làm này lại hợp lý hơn vẻ ngoài của nó: một phường KHÔNG viện dẫn
+# 100.000 văn bản, mà chỉ viện dẫn khoảng 200–400 văn bản, và tập đó rất ổn
+# định. Lập tay danh sách đó phủ gần trọn nhu cầu thật.
+#
+# ----------------------------------------------------------------------------
+# `da_kiem_chung` — trường quan trọng nhất
+# ----------------------------------------------------------------------------
+# false = do người lập hệ thống tra, VĂN THƯ CHƯA XÁC NHẬN.
+#         Hệ thống vẫn báo, nhưng hạ xuống mức "cần sửa" và nói rõ trên màn
+#         hình là chưa được xác nhận.
+# true  = văn thư của phường đã đối chiếu và xác nhận. Báo ở mức nghiêm trọng.
+#
+# Việc cần làm: văn thư rà từng mục, đối chiếu với bản gốc, rồi đổi cờ này
+# thành true. Đây là việc của người, máy không tự làm được.
+
+phien_ban: "1.0"
+cap_nhat_lan_cuoi: "2026-08-12"
+nguoi_cap_nhat: "chưa có — cần văn thư phường rà soát và ký xác nhận"
+
+danh_muc:
+
+  - so_ky_hieu: "01/2011/TT-BNV"
+    ten_goi: "Thông tư 01/2011/TT-BNV"
+    trich_yeu: >-
+      Hướng dẫn thể thức và kỹ thuật trình bày văn bản hành chính
+    co_quan: "Bộ Nội vụ"
+    ngay_ban_hanh: "2011-01-19"
+    trang_thai: "hết hiệu lực"
+    ngay_het_hieu_luc: "2020-03-05"
+    bi_thay_the_boi: "30/2020/NĐ-CP"
+    ten_van_ban_thay_the: "Nghị định 30/2020/NĐ-CP về công tác văn thư"
+    can_cu_ket_luan: "Nghị định 30/2020/NĐ-CP, Điều 38 khoản 2"
+    da_kiem_chung: false
+    ghi_chu: >-
+      Đây là trường hợp hay gặp nhất. Rất nhiều mẫu văn bản cũ lưu trên máy
+      vẫn còn dòng căn cứ này. Có văn bản viện dẫn cả Thông tư 01/2011 lẫn
+      Nghị định 30/2020 cạnh nhau, tức là vừa dẫn bản đã bỏ vừa dẫn bản thay
+      thế nó.
+
+  - so_ky_hieu: "07/2012/TT-BNV"
+    ten_goi: "Thông tư 07/2012/TT-BNV"
+    trich_yeu: >-
+      Hướng dẫn quản lý văn bản, lập hồ sơ và nộp lưu hồ sơ, tài liệu vào
+      lưu trữ cơ quan
+    co_quan: "Bộ Nội vụ"
+    ngay_ban_hanh: "2012-11-22"
+    trang_thai: "hết hiệu lực"
+    ngay_het_hieu_luc: "2020-03-05"
+    bi_thay_the_boi: "30/2020/NĐ-CP"
+    ten_van_ban_thay_the: "Nghị định 30/2020/NĐ-CP về công tác văn thư"
+    can_cu_ket_luan: "Nghị định 30/2020/NĐ-CP, Điều 38 khoản 2"
+    da_kiem_chung: false
+
+  - so_ky_hieu: "77/2015/QH13"
+    ten_goi: "Luật Tổ chức chính quyền địa phương năm 2015"
+    trich_yeu: "Luật Tổ chức chính quyền địa phương"
+    co_quan: "Quốc hội"
+    ngay_ban_hanh: "2015-06-19"
+    trang_thai: "hết hiệu lực"
+    ngay_het_hieu_luc: "2025-03-01"
+    bi_thay_the_boi: ""
+    ten_van_ban_thay_the: "Luật Tổ chức chính quyền địa phương năm 2025"
+    can_cu_ket_luan: >-
+      Luật Tổ chức chính quyền địa phương năm 2025 thay thế Luật năm 2015
+    da_kiem_chung: false
+    ghi_chu: >-
+      Liên quan trực tiếp tới việc sắp xếp bộ máy hai cấp từ 01/7/2025. Cần
+      văn thư xác nhận lại số ký hiệu và ngày hiệu lực của Luật năm 2025
+      trước khi bật cờ đã kiểm chứng.
+
+# ----------------------------------------------------------------------------
+# Cặp văn bản không nên xuất hiện cùng nhau trong phần căn cứ
+#
+# Viện dẫn đồng thời cả bản đã bị bãi bỏ lẫn bản thay thế nó là dấu hiệu rõ
+# của việc chép mẫu cũ rồi thêm căn cứ mới vào mà quên xóa dòng cũ.
+# ----------------------------------------------------------------------------
+khong_di_cung_nhau:
+  - cu: "01/2011/TT-BNV"
+    moi: "30/2020/NĐ-CP"
+    giai_thich: >-
+      Nghị định 30/2020 đã bãi bỏ Thông tư 01/2011. Viện dẫn cả hai là mâu
+      thuẫn: một văn bản không thể vừa căn cứ vào quy định đã bỏ vừa căn cứ
+      vào quy định thay thế nó.
+  - cu: "07/2012/TT-BNV"
+    moi: "30/2020/NĐ-CP"
+    giai_thich: >-
+      Nghị định 30/2020 đã bãi bỏ Thông tư 07/2012.

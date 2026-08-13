@@ -1,0 +1,362 @@
+# Mẫu bố cục các loại văn bản hành chính
+#
+# Căn cứ: Nghị định 30/2020/NĐ-CP, Điều 8 (các thành phần thể thức) và
+#         Phụ lục III (mẫu trình bày một số loại văn bản hành chính).
+#
+# File này CHỈ nói: văn bản loại này gồm những thành phần nào, theo thứ tự nào,
+# thành phần nào bắt buộc. Còn thành phần đó trình bày ra sao (phông, cỡ chữ,
+# in đậm, căn lề) thì nằm ở nd30.yaml — KHÔNG chép lại sang đây.
+#
+# Tách như vậy để khi quy định đổi cỡ chữ thì chỉ phải sửa một chỗ.
+#
+# Người sửa file này: văn thư của phường. Thêm một loại văn bản mới chỉ cần
+# thêm một mục vào `cac_mau`, không phải đụng tới mã nguồn.
+
+phien_ban: "1.0"
+can_cu: "Nghị định 30/2020/NĐ-CP, Điều 8 và Phụ lục III"
+cap_nhat_lan_cuoi: "2026-08-12"
+
+# Chú thích ý nghĩa các mã thành phần, dùng để hiển thị
+ten_thanh_phan:
+  quoc_hieu: "Quốc hiệu"
+  tieu_ngu: "Tiêu ngữ"
+  ten_co_quan_chu_quan: "Tên cơ quan chủ quản"
+  ten_co_quan_ban_hanh: "Tên cơ quan ban hành"
+  so_ky_hieu: "Số, ký hiệu văn bản"
+  dia_danh_ngay_thang: "Địa danh và ngày tháng"
+  ten_loai_van_ban: "Tên loại văn bản"
+  trich_yeu: "Trích yếu nội dung"
+  trich_yeu_cong_van: "Trích yếu (V/v...)"
+  can_cu: "Căn cứ pháp lý"
+  noi_dung: "Nội dung"
+  noi_nhan_tieu_de: "Nơi nhận"
+  noi_nhan_danh_sach: "Danh sách nơi nhận"
+  chuc_vu_nguoi_ky: "Chức vụ người ký"
+  ho_ten_nguoi_ky: "Họ tên người ký"
+  dau_do_mat: "Dấu chỉ độ mật / độ khẩn"
+
+cac_mau:
+
+  # ------------------------------------------------------------------
+  - ma: to_trinh
+    ten: "Tờ trình"
+    nhan_dien:                    # khớp với tên loại đọc được trong văn bản
+      - "TỜ TRÌNH"
+    mo_ta: >-
+      Dùng khi cấp dưới đề nghị cấp trên xem xét, quyết định một việc
+      vượt thẩm quyền của mình.
+    bo_cuc:
+      - ma: ten_co_quan_chu_quan
+        bat_buoc: false
+        mau: "ỦY BAN NHÂN DÂN TỈNH QUẢNG NINH"
+        ghi_chu: "Chỉ ghi khi cơ quan ban hành có cơ quan chủ quản trực tiếp."
+      - ma: ten_co_quan_ban_hanh
+        bat_buoc: true
+        mau: "ỦY BAN NHÂN DÂN PHƯỜNG ĐÔNG TRIỀU"
+      - ma: quoc_hieu
+        bat_buoc: true
+        mau: "CỘNG HÒA XÃ HỘI CHỦ NGHĨA VIỆT NAM"
+      - ma: tieu_ngu
+        bat_buoc: true
+        mau: "Độc lập - Tự do - Hạnh phúc"
+      - ma: so_ky_hieu
+        bat_buoc: true
+        mau: "Số:      /TTr-UBND"
+        ghi_chu: "Tờ trình là văn bản hành chính: số/tên loại-cơ quan, không có năm."
+      - ma: dia_danh_ngay_thang
+        bat_buoc: true
+        mau: "Đông Triều, ngày    tháng    năm 20…"
+      - ma: ten_loai_van_ban
+        bat_buoc: true
+        mau: "TỜ TRÌNH"
+      - ma: trich_yeu
+        bat_buoc: true
+        mau: "Về việc …"
+        ghi_chu: "Nêu gọn việc đề nghị, không xuống dòng quá hai dòng."
+      - ma: can_cu
+        bat_buoc: false
+        mau: "Căn cứ …;"
+        ghi_chu: >-
+          Xếp theo thang bậc hiệu lực pháp lý từ cao xuống thấp. Kết thúc mỗi
+          căn cứ bằng dấu chấm phẩy, căn cứ cuối cùng bằng dấu phẩy.
+      - ma: noi_dung
+        bat_buoc: true
+        mau: "Kính gửi: …"
+        ghi_chu: >-
+          Bố cục thường gặp: lý do đề nghị — nội dung đề nghị — kiến nghị
+          cấp trên xem xét quyết định.
+      - ma: noi_nhan_tieu_de
+        bat_buoc: true
+        mau: "Nơi nhận:"
+      - ma: noi_nhan_danh_sach
+        bat_buoc: true
+        mau: "- Như trên;\n- Lưu: VT."
+      - ma: chuc_vu_nguoi_ky
+        bat_buoc: true
+        mau: "CHỦ TỊCH"
+      - ma: ho_ten_nguoi_ky
+        bat_buoc: true
+        mau: "Nguyễn Văn A"
+
+  # ------------------------------------------------------------------
+  - ma: bao_cao
+    ten: "Báo cáo"
+    nhan_dien:
+      - "BÁO CÁO"
+    mo_ta: >-
+      Dùng để trình bày kết quả thực hiện công việc, tình hình một lĩnh vực
+      trong một khoảng thời gian.
+    bo_cuc:
+      - ma: ten_co_quan_chu_quan
+        bat_buoc: false
+        mau: "ỦY BAN NHÂN DÂN TỈNH QUẢNG NINH"
+      - ma: ten_co_quan_ban_hanh
+        bat_buoc: true
+        mau: "ỦY BAN NHÂN DÂN PHƯỜNG ĐÔNG TRIỀU"
+      - ma: quoc_hieu
+        bat_buoc: true
+        mau: "CỘNG HÒA XÃ HỘI CHỦ NGHĨA VIỆT NAM"
+      - ma: tieu_ngu
+        bat_buoc: true
+        mau: "Độc lập - Tự do - Hạnh phúc"
+      - ma: so_ky_hieu
+        bat_buoc: true
+        mau: "Số:      /BC-UBND"
+      - ma: dia_danh_ngay_thang
+        bat_buoc: true
+        mau: "Đông Triều, ngày    tháng    năm 20…"
+      - ma: ten_loai_van_ban
+        bat_buoc: true
+        mau: "BÁO CÁO"
+      - ma: trich_yeu
+        bat_buoc: true
+        mau: "Kết quả …"
+      - ma: noi_dung
+        bat_buoc: true
+        mau: "I. KẾT QUẢ THỰC HIỆN"
+        ghi_chu: >-
+          Bố cục thường gặp: kết quả đạt được — tồn tại, hạn chế và nguyên
+          nhân — phương hướng, nhiệm vụ — kiến nghị, đề xuất.
+      - ma: noi_nhan_tieu_de
+        bat_buoc: true
+        mau: "Nơi nhận:"
+      - ma: noi_nhan_danh_sach
+        bat_buoc: true
+        mau: "- Như trên;\n- Lưu: VT."
+      - ma: chuc_vu_nguoi_ky
+        bat_buoc: true
+        mau: "CHỦ TỊCH"
+      - ma: ho_ten_nguoi_ky
+        bat_buoc: true
+        mau: "Nguyễn Văn A"
+
+  # ------------------------------------------------------------------
+  - ma: cong_van
+    ten: "Công văn"
+    nhan_dien: []
+    mo_ta: >-
+      Văn bản trao đổi công việc. Khác các loại khác ở chỗ KHÔNG có tên loại
+      văn bản; trích yếu ghi ngay dưới số ký hiệu theo dạng "V/v …".
+    bo_cuc:
+      - ma: ten_co_quan_chu_quan
+        bat_buoc: false
+        mau: "ỦY BAN NHÂN DÂN TỈNH QUẢNG NINH"
+      - ma: ten_co_quan_ban_hanh
+        bat_buoc: true
+        mau: "ỦY BAN NHÂN DÂN PHƯỜNG ĐÔNG TRIỀU"
+      - ma: quoc_hieu
+        bat_buoc: true
+        mau: "CỘNG HÒA XÃ HỘI CHỦ NGHĨA VIỆT NAM"
+      - ma: tieu_ngu
+        bat_buoc: true
+        mau: "Độc lập - Tự do - Hạnh phúc"
+      - ma: so_ky_hieu
+        bat_buoc: true
+        mau: "Số:      /UBND-VP"
+        ghi_chu: "Công văn ghi số/cơ quan-đơn vị soạn thảo, không có tên loại."
+      - ma: trich_yeu_cong_van
+        bat_buoc: true
+        mau: "V/v …"
+        ghi_chu: "Đặt ngay dưới số ký hiệu, căn giữa theo chiều rộng cột."
+      - ma: dia_danh_ngay_thang
+        bat_buoc: true
+        mau: "Đông Triều, ngày    tháng    năm 20…"
+      - ma: ten_loai_van_ban
+        bat_buoc: false
+        khong_duoc_co: true
+        ghi_chu: >-
+          Công văn KHÔNG có tên loại văn bản. Nếu văn bản có dòng "CÔNG VĂN"
+          in đậm căn giữa là sai thể thức.
+      - ma: noi_dung
+        bat_buoc: true
+        mau: "Kính gửi: …"
+      - ma: noi_nhan_tieu_de
+        bat_buoc: true
+        mau: "Nơi nhận:"
+      - ma: noi_nhan_danh_sach
+        bat_buoc: true
+        mau: "- Như trên;\n- Lưu: VT."
+      - ma: chuc_vu_nguoi_ky
+        bat_buoc: true
+        mau: "CHỦ TỊCH"
+      - ma: ho_ten_nguoi_ky
+        bat_buoc: true
+        mau: "Nguyễn Văn A"
+
+  # ------------------------------------------------------------------
+  - ma: ke_hoach
+    ten: "Kế hoạch"
+    nhan_dien:
+      - "KẾ HOẠCH"
+    mo_ta: "Dùng để xác định mục tiêu, nội dung, tiến độ và phân công thực hiện."
+    bo_cuc:
+      - ma: ten_co_quan_chu_quan
+        bat_buoc: false
+        mau: "ỦY BAN NHÂN DÂN TỈNH QUẢNG NINH"
+      - ma: ten_co_quan_ban_hanh
+        bat_buoc: true
+        mau: "ỦY BAN NHÂN DÂN PHƯỜNG ĐÔNG TRIỀU"
+      - ma: quoc_hieu
+        bat_buoc: true
+        mau: "CỘNG HÒA XÃ HỘI CHỦ NGHĨA VIỆT NAM"
+      - ma: tieu_ngu
+        bat_buoc: true
+        mau: "Độc lập - Tự do - Hạnh phúc"
+      - ma: so_ky_hieu
+        bat_buoc: true
+        mau: "Số:      /KH-UBND"
+      - ma: dia_danh_ngay_thang
+        bat_buoc: true
+        mau: "Đông Triều, ngày    tháng    năm 20…"
+      - ma: ten_loai_van_ban
+        bat_buoc: true
+        mau: "KẾ HOẠCH"
+      - ma: trich_yeu
+        bat_buoc: true
+        mau: "Triển khai …"
+      - ma: can_cu
+        bat_buoc: false
+        mau: "Căn cứ …;"
+      - ma: noi_dung
+        bat_buoc: true
+        mau: "I. MỤC ĐÍCH, YÊU CẦU"
+        ghi_chu: >-
+          Bố cục thường gặp: mục đích, yêu cầu — nội dung thực hiện — tổ chức
+          thực hiện (phân công rõ đơn vị và thời hạn).
+      - ma: noi_nhan_tieu_de
+        bat_buoc: true
+        mau: "Nơi nhận:"
+      - ma: noi_nhan_danh_sach
+        bat_buoc: true
+        mau: "- Như trên;\n- Lưu: VT."
+      - ma: chuc_vu_nguoi_ky
+        bat_buoc: true
+        mau: "CHỦ TỊCH"
+      - ma: ho_ten_nguoi_ky
+        bat_buoc: true
+        mau: "Nguyễn Văn A"
+
+  # ------------------------------------------------------------------
+  - ma: thong_bao
+    ten: "Thông báo"
+    nhan_dien:
+      - "THÔNG BÁO"
+    mo_ta: "Dùng để truyền đạt nội dung một việc tới các cơ quan, cá nhân liên quan."
+    bo_cuc:
+      - ma: ten_co_quan_chu_quan
+        bat_buoc: false
+        mau: "ỦY BAN NHÂN DÂN TỈNH QUẢNG NINH"
+      - ma: ten_co_quan_ban_hanh
+        bat_buoc: true
+        mau: "ỦY BAN NHÂN DÂN PHƯỜNG ĐÔNG TRIỀU"
+      - ma: quoc_hieu
+        bat_buoc: true
+        mau: "CỘNG HÒA XÃ HỘI CHỦ NGHĨA VIỆT NAM"
+      - ma: tieu_ngu
+        bat_buoc: true
+        mau: "Độc lập - Tự do - Hạnh phúc"
+      - ma: so_ky_hieu
+        bat_buoc: true
+        mau: "Số:      /TB-UBND"
+      - ma: dia_danh_ngay_thang
+        bat_buoc: true
+        mau: "Đông Triều, ngày    tháng    năm 20…"
+      - ma: ten_loai_van_ban
+        bat_buoc: true
+        mau: "THÔNG BÁO"
+      - ma: trich_yeu
+        bat_buoc: true
+        mau: "Về việc …"
+      - ma: noi_dung
+        bat_buoc: true
+        mau: "…"
+      - ma: noi_nhan_tieu_de
+        bat_buoc: true
+        mau: "Nơi nhận:"
+      - ma: noi_nhan_danh_sach
+        bat_buoc: true
+        mau: "- Như trên;\n- Lưu: VT."
+      - ma: chuc_vu_nguoi_ky
+        bat_buoc: true
+        mau: "CHỦ TỊCH"
+      - ma: ho_ten_nguoi_ky
+        bat_buoc: true
+        mau: "Nguyễn Văn A"
+
+  # ------------------------------------------------------------------
+  - ma: quyet_dinh
+    ten: "Quyết định (cá biệt)"
+    nhan_dien:
+      - "QUYẾT ĐỊNH"
+    mo_ta: >-
+      Quyết định giải quyết một việc cụ thể. Bắt buộc có phần căn cứ, và nội
+      dung trình bày theo điều khoản.
+    bo_cuc:
+      - ma: ten_co_quan_chu_quan
+        bat_buoc: false
+        mau: "ỦY BAN NHÂN DÂN TỈNH QUẢNG NINH"
+      - ma: ten_co_quan_ban_hanh
+        bat_buoc: true
+        mau: "ỦY BAN NHÂN DÂN PHƯỜNG ĐÔNG TRIỀU"
+      - ma: quoc_hieu
+        bat_buoc: true
+        mau: "CỘNG HÒA XÃ HỘI CHỦ NGHĨA VIỆT NAM"
+      - ma: tieu_ngu
+        bat_buoc: true
+        mau: "Độc lập - Tự do - Hạnh phúc"
+      - ma: so_ky_hieu
+        bat_buoc: true
+        mau: "Số:      /QĐ-UBND"
+      - ma: dia_danh_ngay_thang
+        bat_buoc: true
+        mau: "Đông Triều, ngày    tháng    năm 20…"
+      - ma: ten_loai_van_ban
+        bat_buoc: true
+        mau: "QUYẾT ĐỊNH"
+      - ma: trich_yeu
+        bat_buoc: true
+        mau: "Về việc …"
+      - ma: can_cu
+        bat_buoc: true
+        mau: "Căn cứ …;"
+        ghi_chu: >-
+          Quyết định bắt buộc có căn cứ. Căn cứ cuối cùng thường là tờ trình
+          hoặc đề nghị của đơn vị tham mưu, kết thúc bằng dấu phẩy.
+      - ma: noi_dung
+        bat_buoc: true
+        mau: "QUYẾT ĐỊNH:"
+        ghi_chu: >-
+          Sau dòng "QUYẾT ĐỊNH:" là các điều: Điều 1, Điều 2… Điều cuối cùng
+          quy định trách nhiệm thi hành.
+      - ma: noi_nhan_tieu_de
+        bat_buoc: true
+        mau: "Nơi nhận:"
+      - ma: noi_nhan_danh_sach
+        bat_buoc: true
+        mau: "- Như Điều …;\n- Lưu: VT."
+      - ma: chuc_vu_nguoi_ky
+        bat_buoc: true
+        mau: "CHỦ TỊCH"
+      - ma: ho_ten_nguoi_ky
+        bat_buoc: true
+        mau: "Nguyễn Văn A"

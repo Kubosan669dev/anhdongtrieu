@@ -1,0 +1,482 @@
+# =============================================================================
+# BỘ QUY TẮC THỂ THỨC VĂN BẢN HÀNH CHÍNH
+# Nguồn: Nghị định 30/2020/NĐ-CP ngày 05/3/2020 của Chính phủ
+#        về công tác văn thư — Phụ lục I (Thể thức và kỹ thuật trình bày)
+#
+# File này CỐ Ý viết bằng tiếng Việt để cán bộ văn thư đọc và tự sửa được.
+# Khi có nghị định mới thay thế NĐ 30/2020, chỉ cần sửa file này,
+# KHÔNG phải sửa mã nguồn.
+#
+# Cách ghi khoảng giá trị: [nhỏ_nhất, lớn_nhất] — cả hai đầu đều được chấp nhận.
+# =============================================================================
+
+thong_tin:
+  ten_van_ban: "Nghị định 30/2020/NĐ-CP"
+  trich_yeu: "Về công tác văn thư"
+  ngay_ban_hanh: "2020-03-05"
+  ngay_hieu_luc: "2020-03-05"
+  phu_luc_ap_dung: "Phụ lục I — Thể thức và kỹ thuật trình bày văn bản hành chính"
+  cap_nhat_lan_cuoi: "2026-08-11"
+
+# -----------------------------------------------------------------------------
+# 1. KHỔ GIẤY VÀ ĐỊNH LỀ TRANG
+#    Phụ lục I, mục II.1 và II.2
+# -----------------------------------------------------------------------------
+trang_giay:
+  kho_giay: "A4"
+  rong_mm: 210
+  cao_mm: 297
+  # Sai số cho phép khi đo, vì Word quy đổi qua đơn vị twip có làm tròn
+  dung_sai_kho_giay_mm: 2
+
+  le:
+    tren_mm: [20, 25]
+    duoi_mm: [20, 25]
+    trai_mm: [30, 35]
+    phai_mm: [15, 20]
+
+  huong: "dọc"
+  # Văn bản có bảng biểu rộng được phép quay ngang — không báo lỗi, chỉ ghi nhận
+  cho_phep_ngang_khi_co_bang: true
+
+# -----------------------------------------------------------------------------
+# 2. PHÔNG CHỮ
+#    Phụ lục I, mục II.3: phông chữ tiếng Việt Times New Roman,
+#    bộ mã ký tự Unicode theo TCVN 6909:2001, màu đen
+# -----------------------------------------------------------------------------
+phong_chu:
+  ten_chuan: "Times New Roman"
+  # Các tên khác nhau mà Word có thể ghi vào file cho cùng một phông
+  ten_tuong_duong:
+    - "Times New Roman"
+    - "TimesNewRoman"
+    - "Times New Roman,Times"
+    - "Liberation Serif"   # phông thay thế trên Linux, cùng thông số hiển thị
+    - "Nimbus Roman"
+  mau_chu: "đen"
+  ma_mau_chuan: ["000000", "auto", "windowtext"]
+  # Chữ màu khác chỉ được dùng ở phần cần nhấn mạnh đặc biệt
+  canh_bao_mau_khac: true
+
+# -----------------------------------------------------------------------------
+# 3. ĐOẠN VĂN PHẦN NỘI DUNG
+#    Phụ lục I, mục IV.6: khoảng cách giữa các đoạn tối thiểu 6pt;
+#    khoảng cách giữa các dòng tối thiểu dòng đơn, tối đa 1,5 lines;
+#    chữ đầu dòng của đoạn lùi vào 1cm hoặc 1,27cm
+# -----------------------------------------------------------------------------
+doan_van_noi_dung:
+  gian_dong:
+    toi_thieu: 1.0      # dòng đơn
+    toi_da: 1.5         # 1,5 lines
+  cach_doan_pt:
+    toi_thieu: 6
+    toi_da: 12          # trên mức này là thưa bất thường, chỉ nhắc nhở
+  thut_dau_dong_cm: [1.0, 1.27]
+  # Cho phép sai số khi đo vì Word lưu bằng twip
+  dung_sai_cm: 0.05
+  can_le: "đều hai bên"
+
+# -----------------------------------------------------------------------------
+# 4. CỠ CHỮ VÀ KIỂU CHỮ THEO TỪNG THÀNH PHẦN THỂ THỨC
+#    Phụ lục I, bảng "Thể thức và kỹ thuật trình bày văn bản hành chính"
+#
+#    Ý nghĩa các thuộc tính:
+#      co_chu     : [nhỏ nhất, lớn nhất]
+#      in_hoa     : true = bắt buộc viết hoa toàn bộ
+#      in_dam     : true = bắt buộc đậm | false = bắt buộc không đậm | null = không xét
+#      in_nghieng : tương tự in_dam
+#      can_le     : trái | giữa | phải | đều
+# -----------------------------------------------------------------------------
+thanh_phan:
+
+  quoc_hieu:
+    ten_hien_thi: "Quốc hiệu"
+    mau_chu_chuan: "CỘNG HÒA XÃ HỘI CHỦ NGHĨA VIỆT NAM"
+    co_chu: [12, 13]
+    in_hoa: true
+    in_dam: true
+    in_nghieng: false
+    can_le: "giữa"
+    vi_tri: "góc trên bên phải, trang đầu"
+    muc_do_khi_sai: "nghiêm trọng"
+
+  tieu_ngu:
+    ten_hien_thi: "Tiêu ngữ"
+    mau_chu_chuan: "Độc lập - Tự do - Hạnh phúc"
+    co_chu: [13, 14]
+    in_hoa: false
+    in_dam: true
+    in_nghieng: false
+    can_le: "giữa"
+    yeu_cau_them:
+      - "Chữ cái đầu của mỗi cụm từ phải viết hoa"
+      - "Giữa các cụm từ có gạch nối, hai bên gạch nối có cách chữ"
+      - "Phía dưới có đường kẻ ngang, độ dài bằng độ dài dòng chữ"
+    muc_do_khi_sai: "nghiêm trọng"
+
+  ten_co_quan_chu_quan:
+    ten_hien_thi: "Tên cơ quan chủ quản"
+    co_chu: [12, 13]
+    in_hoa: true
+    in_dam: false
+    can_le: "giữa"
+    vi_tri: "góc trên bên trái, trang đầu"
+    bat_buoc: false
+    muc_do_khi_sai: "cần sửa"
+
+  ten_co_quan_ban_hanh:
+    ten_hien_thi: "Tên cơ quan ban hành văn bản"
+    co_chu: [12, 13]
+    in_hoa: true
+    in_dam: true
+    can_le: "giữa"
+    vi_tri: "góc trên bên trái, dưới tên cơ quan chủ quản"
+    yeu_cau_them:
+      - "Phía dưới có đường kẻ ngang, độ dài bằng 1/3 đến 1/2 độ dài dòng chữ"
+    muc_do_khi_sai: "nghiêm trọng"
+
+  so_ky_hieu:
+    ten_hien_thi: "Số, ký hiệu văn bản"
+    co_chu: [13, 13]
+    in_hoa: false
+    in_dam: false
+    in_nghieng: false
+    can_le: "giữa"
+    vi_tri: "dưới tên cơ quan ban hành"
+    muc_do_khi_sai: "nghiêm trọng"
+
+  dia_danh_ngay_thang:
+    ten_hien_thi: "Địa danh và ngày, tháng, năm ban hành"
+    co_chu: [13, 14]
+    in_hoa: false
+    in_dam: false
+    in_nghieng: true
+    can_le: "giữa"
+    vi_tri: "cùng dòng với số ký hiệu, bên phải trang"
+    muc_do_khi_sai: "cần sửa"
+
+  ten_loai_van_ban:
+    ten_hien_thi: "Tên loại văn bản"
+    co_chu: [13, 14]
+    in_hoa: true
+    in_dam: true
+    can_le: "giữa"
+    muc_do_khi_sai: "nghiêm trọng"
+
+  trich_yeu:
+    ten_hien_thi: "Trích yếu nội dung"
+    co_chu: [13, 14]
+    in_hoa: false
+    in_dam: true
+    can_le: "giữa"
+    yeu_cau_them:
+      - "Phía dưới có đường kẻ ngang, độ dài bằng 1/3 đến 1/2 độ dài dòng chữ"
+    muc_do_khi_sai: "cần sửa"
+
+  trich_yeu_cong_van:
+    ten_hien_thi: "Trích yếu nội dung công văn"
+    co_chu: [12, 13]
+    in_hoa: false
+    in_dam: false
+    in_nghieng: false
+    can_le: "trái"
+    vi_tri: "dưới số ký hiệu, bắt đầu bằng chữ V/v"
+    muc_do_khi_sai: "cần sửa"
+
+  noi_dung:
+    ten_hien_thi: "Nội dung văn bản"
+    co_chu: [13, 14]
+    in_hoa: false
+    # KHÔNG kiểm tra in đậm ở phần nội dung. Nghị định 30 quy định nội dung
+    # dùng "kiểu chữ đứng", tức là không nghiêng — không cấm in đậm.
+    # Trong thực tế các tiêu đề mục nhỏ trong thân văn bản vẫn hay in đậm
+    # và đó là cách trình bày bình thường.
+    in_dam: null
+    in_nghieng: false
+    can_le: "đều hai bên"
+    # Chỉ áp quy tắc kiểu chữ cho đoạn đủ dài. Dòng ngắn thường là tiêu đề
+    # mục hoặc nhãn, áp quy tắc nội dung vào đó sẽ báo nhầm.
+    chi_kiem_kieu_chu_khi_dai_hon: 60
+    muc_do_khi_sai: "cần sửa"
+
+  dau_do_mat:
+    ten_hien_thi: "Dấu chỉ độ mật"
+    co_chu: [13, 14]
+    in_hoa: true
+    in_dam: true
+    can_le: "phải"
+    vi_tri: "góc trên bên phải hoặc dưới số ký hiệu"
+    muc_do_khi_sai: "nhắc nhở"
+
+  chuc_vu_nguoi_ky:
+    ten_hien_thi: "Quyền hạn, chức vụ của người ký"
+    co_chu: [13, 14]
+    in_hoa: true
+    in_dam: true
+    can_le: "giữa"
+    vi_tri: "góc dưới bên phải"
+    muc_do_khi_sai: "nghiêm trọng"
+
+  ho_ten_nguoi_ky:
+    ten_hien_thi: "Họ và tên người ký"
+    co_chu: [13, 14]
+    in_hoa: false
+    in_dam: true
+    can_le: "giữa"
+    vi_tri: "dưới chức vụ người ký"
+    muc_do_khi_sai: "cần sửa"
+
+  noi_nhan_tieu_de:
+    ten_hien_thi: "Chữ \"Nơi nhận:\""
+    mau_chu_chuan: "Nơi nhận:"
+    co_chu: [12, 12]
+    in_hoa: false
+    in_dam: true
+    in_nghieng: true
+    can_le: "trái"
+    vi_tri: "góc dưới bên trái"
+    muc_do_khi_sai: "cần sửa"
+
+  noi_nhan_danh_sach:
+    ten_hien_thi: "Các dòng liệt kê nơi nhận"
+    co_chu: [11, 11]
+    in_hoa: false
+    in_dam: false
+    in_nghieng: false
+    can_le: "trái"
+    yeu_cau_them:
+      - "Mỗi nơi nhận trên một dòng, đầu dòng có gạch đầu dòng, cuối dòng có dấu chấm phẩy"
+      - "Dòng cuối cùng là \"Lưu: VT, ...\" và kết thúc bằng dấu chấm"
+    muc_do_khi_sai: "nhắc nhở"
+
+  so_trang:
+    ten_hien_thi: "Số trang"
+    co_chu: [13, 14]
+    in_hoa: false
+    in_dam: false
+    in_nghieng: false
+    can_le: "giữa"
+    vi_tri: "phần lề trên của văn bản, canh giữa theo chiều ngang"
+    yeu_cau_them:
+      - "Đánh số từ số 1 bằng chữ số Ả Rập"
+      - "Không hiển thị số trang ở trang thứ nhất"
+    muc_do_khi_sai: "cần sửa"
+
+# -----------------------------------------------------------------------------
+# 5. CẤU TRÚC SỐ VÀ KÝ HIỆU VĂN BẢN
+#    Nghị định 30/2020, Điều 8 và Phụ lục I mục III
+# -----------------------------------------------------------------------------
+so_ky_hieu:
+
+  # Văn bản quy phạm pháp luật: số/năm ban hành/ký hiệu loại-cơ quan
+  # Ví dụ đúng: 30/2020/NĐ-CP  ·  10/2026/QĐ-TTg  ·  01/2011/TT-BNV
+  # Lưu ý về chữ hoa: một số viết tắt chính thức có chữ thường ở giữa,
+  # ví dụ TTr (Tờ trình), QĐ-TTg (Thủ tướng). Mẫu phải chấp nhận dạng này.
+  quy_pham_phap_luat:
+    mau: '^\d{1,4}/\d{4}/[A-ZĐ][A-Za-zĐđ]{1,4}-[A-ZĐ][A-Za-zĐđ0-9.]{1,12}$'
+    mo_ta: "số/năm ban hành/viết tắt tên loại văn bản-viết tắt tên cơ quan ban hành"
+    vi_du_dung: ["30/2020/NĐ-CP", "10/2026/QĐ-TTg", "01/2011/TT-BNV"]
+
+  # Văn bản hành chính: số/ký hiệu loại-cơ quan (KHÔNG có năm)
+  # Ví dụ đúng: 15/TTr-UBND  ·  102/QĐ-UBND  ·  47/BC-UBND
+  hanh_chinh:
+    mau: '^\d{1,4}/[A-ZĐ][A-Za-zĐđ]{1,4}-[A-ZĐ][A-Za-zĐđ0-9.]{1,12}$'
+    mo_ta: "số thứ tự/viết tắt tên loại văn bản-viết tắt tên cơ quan ban hành"
+    vi_du_dung: ["15/TTr-UBND", "102/QĐ-UBND", "47/BC-UBND"]
+
+  # Công văn không có tên loại nên ký hiệu là: số/cơ quan-đơn vị soạn thảo
+  # Ví dụ đúng: 215/UBND-VP
+  cong_van:
+    mau: '^\d{1,4}/[A-ZĐ][A-Za-zĐđ0-9.]{1,12}-[A-ZĐ][A-Za-zĐđ0-9.]{1,12}$'
+    mo_ta: "số thứ tự/viết tắt tên cơ quan ban hành-viết tắt tên đơn vị soạn thảo"
+    vi_du_dung: ["215/UBND-VP", "88/UBND-TCKT"]
+
+  # Các lỗi thường gặp, dò bằng mẫu riêng để báo đúng nguyên nhân
+  loi_thuong_gap:
+    - ma: "lap_ten_loai"
+      mau: '^\d{1,4}/([A-ZĐ]{2,4})[-/]\d{4}/\1-'
+      thong_bao: "Viết lặp tên loại văn bản và đặt năm sai vị trí"
+      goi_y: "Đúng cấu trúc là số/năm/tên loại-cơ quan, ví dụ 10/2026/QĐ-TTg"
+      muc_do: "nghiêm trọng"
+
+    - ma: "hanh_chinh_thua_nam"
+      mau: '^\d{1,4}/\d{4}/(TTr|BC|KH|TB|GM|BB|CV)-'
+      thong_bao: "Văn bản hành chính không ghi năm trong ký hiệu"
+      goi_y: "Bỏ phần năm. Chỉ văn bản quy phạm pháp luật mới có năm"
+      muc_do: "nghiêm trọng"
+
+    - ma: "dung_dau_gach_thay_gach_cheo"
+      mau: '^\d{1,4}-[A-ZĐ]{2,4}[-/]'
+      thong_bao: "Dùng dấu gạch ngang thay cho dấu gạch chéo sau số văn bản"
+      goi_y: "Giữa số và ký hiệu phải là dấu gạch chéo /"
+      muc_do: "cần sửa"
+
+    - ma: "ten_loai_viet_thuong"
+      mau: '^\d{1,4}/[a-zà-ỹ]{2,4}-'
+      thong_bao: "Viết tắt tên loại văn bản phải viết hoa"
+      goi_y: "Ví dụ TTr, QĐ, BC, KH — không viết ttr, qđ, bc"
+      muc_do: "cần sửa"
+
+  # Viết tắt tên loại văn bản hành chính thông dụng, dùng để nhận diện loại
+  viet_tat_loai:
+    TTr: "Tờ trình"
+    QĐ: "Quyết định"
+    BC: "Báo cáo"
+    KH: "Kế hoạch"
+    TB: "Thông báo"
+    BB: "Biên bản"
+    GM: "Giấy mời"
+    GUQ: "Giấy ủy quyền"
+    GGT: "Giấy giới thiệu"
+    PA: "Phương án"
+    ĐA: "Đề án"
+    HĐ: "Hợp đồng"
+    NQ: "Nghị quyết"
+    CT: "Chỉ thị"
+    QC: "Quy chế"
+    QĐI: "Quy định"
+
+# -----------------------------------------------------------------------------
+# 6. CÁCH GHI NGÀY THÁNG
+#    Phụ lục I mục IV.4: ngày dưới 10 và tháng dưới 3 phải thêm số 0 phía trước
+# -----------------------------------------------------------------------------
+ngay_thang:
+  dang_chuan: "ngày {ngày} tháng {tháng} năm {năm}"
+  bat_buoc_so_0_dau:
+    ngay_nho_hon: 10
+    thang_nho_hon: 3
+  # Trong cùng một văn bản không được trộn nhiều kiểu ghi ngày
+  cam_tron_kieu: true
+  cac_kieu_nhan_dien:
+    day_du: 'ngày\s+(\d{1,2})\s+tháng\s+(\d{1,2})\s+năm\s+(\d{4})'
+    rut_gon: 'ngày\s+(\d{1,2})/(\d{1,2})/(\d{4})'
+    chi_so: '\b(\d{1,2})/(\d{1,2})/(\d{4})\b'
+  muc_do_khi_sai: "cần sửa"
+
+# -----------------------------------------------------------------------------
+# 7. THANG BẬC HIỆU LỰC PHÁP LÝ — DÙNG ĐỂ KIỂM TRA TRẬT TỰ CĂN CỨ
+#    Luật Ban hành văn bản quy phạm pháp luật.
+#    Số nhỏ hơn = hiệu lực cao hơn = phải viện dẫn trước.
+# -----------------------------------------------------------------------------
+thang_bac_can_cu:
+  - bac: 1
+    ten: "Hiến pháp"
+    nhan_dien: ["Hiến pháp"]
+  - bac: 2
+    ten: "Bộ luật, Luật"
+    nhan_dien: ["Bộ luật", "Luật"]
+  - bac: 3
+    ten: "Nghị quyết của Quốc hội"
+    nhan_dien: ["Nghị quyết của Quốc hội", "NQ-QH"]
+  - bac: 4
+    ten: "Pháp lệnh, Nghị quyết của Ủy ban Thường vụ Quốc hội"
+    nhan_dien: ["Pháp lệnh", "UBTVQH"]
+  - bac: 5
+    ten: "Lệnh, Quyết định của Chủ tịch nước"
+    nhan_dien: ["Lệnh của Chủ tịch nước", "QĐ-CTN"]
+  - bac: 6
+    ten: "Nghị định của Chính phủ"
+    nhan_dien: ["Nghị định", "NĐ-CP"]
+  - bac: 7
+    ten: "Quyết định của Thủ tướng Chính phủ"
+    nhan_dien: ["QĐ-TTg", "Quyết định của Thủ tướng"]
+  - bac: 8
+    ten: "Thông tư của Bộ trưởng, Thủ trưởng cơ quan ngang bộ"
+    nhan_dien: ["Thông tư", "TT-B"]
+  - bac: 9
+    ten: "Nghị quyết của Hội đồng nhân dân cấp tỉnh"
+    nhan_dien: ["NQ-HĐND"]
+  - bac: 10
+    ten: "Quyết định của Ủy ban nhân dân cấp tỉnh"
+    nhan_dien: ["QĐ-UBND"]
+  - bac: 11
+    ten: "Văn bản của cấp xã, phường"
+    nhan_dien: ["UBND phường", "UBND xã", "HĐND phường", "HĐND xã"]
+
+# -----------------------------------------------------------------------------
+# 8. CÁC CỤM TỪ KHÔNG PHẢI CĂN CỨ PHÁP LÝ
+#    Thường bị đưa nhầm vào phần "Căn cứ..."
+# -----------------------------------------------------------------------------
+khong_phai_can_cu:
+  - tu_khoa: "báo giá"
+    thong_bao: "Báo giá không phải văn bản quy phạm pháp luật, không dùng làm căn cứ"
+    goi_y: "Chuyển xuống phần nội dung, ghi là tài liệu kèm theo"
+    muc_do: "nghiêm trọng"
+  - tu_khoa: "biên bản họp"
+    thong_bao: "Biên bản họp không phải căn cứ pháp lý"
+    goi_y: "Chuyển xuống phần nội dung hoặc ghi vào mục tài liệu kèm theo"
+    muc_do: "cần sửa"
+  - tu_khoa: "đề nghị của"
+    thong_bao: "Cụm \"Xét đề nghị của...\" là căn cứ thực tiễn, phải đặt sau toàn bộ căn cứ pháp lý"
+    goi_y: "Đưa xuống dòng cuối cùng của phần căn cứ"
+    muc_do: "nhắc nhở"
+  - tu_khoa: "tờ trình số"
+    thong_bao: "Tờ trình của đơn vị cấp dưới là căn cứ thực tiễn, không phải căn cứ pháp lý"
+    goi_y: "Đặt sau các căn cứ pháp lý"
+    muc_do: "nhắc nhở"
+
+# -----------------------------------------------------------------------------
+# 9. LỖI CHÍNH TẢ VÀ HÀNH VĂN HÀNH CHÍNH THƯỜNG GẶP
+#    Danh sách này do phường bổ sung dần trong quá trình sử dụng.
+# -----------------------------------------------------------------------------
+cum_tu_co_dinh:
+  - sai: "sửa đổi bổ sung"
+    dung: "sửa đổi, bổ sung"
+    ly_do: "Thiếu dấu phẩy giữa hai vế"
+    muc_do: "nhắc nhở"
+  - sai: "quy đinh"
+    dung: "quy định"
+    ly_do: "Thiếu dấu thanh"
+    muc_do: "cần sửa"
+  - sai: "nghị quyêt"
+    dung: "nghị quyết"
+    ly_do: "Thiếu dấu thanh"
+    muc_do: "cần sửa"
+  - sai: "kiêm tra"
+    dung: "kiểm tra"
+    ly_do: "Thiếu dấu thanh"
+    muc_do: "cần sửa"
+  - sai: "thực hiên"
+    dung: "thực hiện"
+    ly_do: "Thiếu dấu thanh"
+    muc_do: "cần sửa"
+  - sai: "triên khai"
+    dung: "triển khai"
+    ly_do: "Thiếu dấu thanh"
+    muc_do: "cần sửa"
+  - sai: "đề nghi"
+    dung: "đề nghị"
+    ly_do: "Thiếu dấu thanh"
+    muc_do: "cần sửa"
+  - sai: "căn cư"
+    dung: "căn cứ"
+    ly_do: "Thiếu dấu thanh"
+    muc_do: "cần sửa"
+  - sai: "phê duyêt"
+    dung: "phê duyệt"
+    ly_do: "Thiếu dấu thanh"
+    muc_do: "cần sửa"
+  - sai: "ngân sach"
+    dung: "ngân sách"
+    ly_do: "Thiếu dấu thanh"
+    muc_do: "cần sửa"
+  - sai: "hiêu lực"
+    dung: "hiệu lực"
+    ly_do: "Thiếu dấu thanh"
+    muc_do: "cần sửa"
+  - sai: "chiu trách nhiệm"
+    dung: "chịu trách nhiệm"
+    ly_do: "Thiếu dấu thanh"
+    muc_do: "cần sửa"
+  - sai: "kính đề nghị quý cấp"
+    dung: "kính đề nghị"
+    ly_do: "Thừa từ, không đúng văn phong hành chính"
+    muc_do: "nhắc nhở"
+  - sai: "cho phép được"
+    dung: "cho phép"
+    ly_do: "Thừa từ"
+    muc_do: "nhắc nhở"
+  - sai: "triển khai thực hiện"
+    dung: "triển khai"
+    ly_do: "Thừa từ, hai từ cùng nghĩa đứng liền nhau"
+    muc_do: "nhắc nhở"

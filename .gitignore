@@ -1,0 +1,37 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# Node
+node_modules/
+.next/
+out/
+*.tsbuildinfo
+
+# Môi trường
+.env
+.env.local
+.env.*.local
+
+# Dữ liệu tải lên và kết quả xử lý
+data/uploads/
+data/output/
+data/tmp/
+
+# Kho văn bản pháp luật thu thập được (dung lượng lớn, không đưa vào git)
+data/phap-luat/
+
+# Hệ điều hành
+Thumbs.db
+desktop.ini
+.DS_Store
+
+# Nhật ký
+*.log
+logs/

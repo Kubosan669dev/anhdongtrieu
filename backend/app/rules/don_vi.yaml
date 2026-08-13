@@ -1,0 +1,159 @@
+# =============================================================================
+# THÔNG TIN ĐƠN VỊ VÀ DANH MỤC CƠ QUAN ĐÃ THAY ĐỔI
+#
+# File này riêng cho từng địa phương. Khi triển khai cho phường khác,
+# chỉ cần sửa file này.
+#
+# Danh mục cơ quan đã giải thể là bộ dữ liệu số 4 trong kế hoạch —
+# lập tay từ các quyết định sắp xếp bộ máy, cần rà soát lại định kỳ.
+# =============================================================================
+
+don_vi_su_dung:
+  ten_day_du: "Ủy ban nhân dân phường Đông Triều"
+  ten_ngan: "phường Đông Triều"
+  viet_tat: "UBND"
+  tinh: "Quảng Ninh"
+  cap: "phường"
+
+# Các đơn vị cùng cấp trong tỉnh. Nếu tên một đơn vị khác xuất hiện trong
+# văn bản của phường mình, gần như chắc chắn là do sao chép mẫu quên sửa.
+# Đây chính là lỗi "phường Yên Tử" phát hiện được trên văn bản mẫu.
+canh_bao_don_vi_khac:
+  bat: true
+  muc_do: "nghiêm trọng"
+  danh_sach_phuong_xa:
+    - "phường Yên Tử"
+    - "phường Mạo Khê"
+    - "phường Hoàng Quế"
+    - "phường Bình Khê"
+    - "phường Hồng Thái"
+    - "phường Quang Trung"
+    - "phường Uông Bí"
+    - "phường Vàng Danh"
+    - "phường Hà Lầm"
+    - "phường Hồng Hà"
+    - "xã Bình Dương"
+    - "xã An Sinh"
+    - "xã Tràng Lương"
+    - "xã Nguyễn Huệ"
+    - "xã Thủy An"
+
+# -----------------------------------------------------------------------------
+# CƠ QUAN ĐÃ GIẢI THỂ HOẶC ĐỔI TÊN
+# Từ 01/7/2025 tổ chức chính quyền địa phương 2 cấp, bỏ cấp huyện.
+# Rất nhiều mẫu văn bản đang lưu hành vẫn viện dẫn các cơ quan này.
+# -----------------------------------------------------------------------------
+co_quan_da_thay_doi:
+  - ten_cu: "Ủy ban nhân dân thị xã Đông Triều"
+    viet_tat_cu: "UBND thị xã Đông Triều"
+    tinh_trang: "đã giải thể"
+    tu_ngay: "2025-07-01"
+    thay_the_bang: "Ủy ban nhân dân phường Đông Triều hoặc Ủy ban nhân dân tỉnh Quảng Ninh tùy nội dung"
+    can_cu: "Tổ chức chính quyền địa phương 2 cấp từ 01/7/2025"
+    muc_do: "nghiêm trọng"
+
+  - ten_cu: "Hội đồng nhân dân thị xã Đông Triều"
+    viet_tat_cu: "HĐND thị xã Đông Triều"
+    tinh_trang: "đã giải thể"
+    tu_ngay: "2025-07-01"
+    thay_the_bang: "Hội đồng nhân dân phường Đông Triều"
+    can_cu: "Tổ chức chính quyền địa phương 2 cấp từ 01/7/2025"
+    muc_do: "nghiêm trọng"
+
+  - ten_cu: "Phòng Tài chính - Kế hoạch"
+    tinh_trang: "đã giải thể cùng cấp huyện"
+    tu_ngay: "2025-07-01"
+    thay_the_bang: "bộ phận chuyên môn của Ủy ban nhân dân phường hoặc Sở Tài chính"
+    can_cu: "Tổ chức chính quyền địa phương 2 cấp từ 01/7/2025"
+    muc_do: "nghiêm trọng"
+
+  - ten_cu: "Phòng Kinh tế"
+    tinh_trang: "đã giải thể cùng cấp huyện"
+    tu_ngay: "2025-07-01"
+    thay_the_bang: "bộ phận chuyên môn của Ủy ban nhân dân phường"
+    can_cu: "Tổ chức chính quyền địa phương 2 cấp từ 01/7/2025"
+    muc_do: "nghiêm trọng"
+
+  - ten_cu: "Phòng Nội vụ"
+    tinh_trang: "đã giải thể cùng cấp huyện"
+    tu_ngay: "2025-07-01"
+    thay_the_bang: "bộ phận chuyên môn của Ủy ban nhân dân phường hoặc Sở Nội vụ"
+    can_cu: "Tổ chức chính quyền địa phương 2 cấp từ 01/7/2025"
+    muc_do: "nghiêm trọng"
+
+  - ten_cu: "Phòng Giáo dục và Đào tạo"
+    tinh_trang: "đã giải thể cùng cấp huyện"
+    tu_ngay: "2025-07-01"
+    thay_the_bang: "Sở Giáo dục và Đào tạo"
+    can_cu: "Tổ chức chính quyền địa phương 2 cấp từ 01/7/2025"
+    muc_do: "nghiêm trọng"
+
+  - ten_cu: "Phòng Tư pháp"
+    tinh_trang: "đã giải thể cùng cấp huyện"
+    tu_ngay: "2025-07-01"
+    thay_the_bang: "bộ phận chuyên môn của Ủy ban nhân dân phường hoặc Sở Tư pháp"
+    can_cu: "Tổ chức chính quyền địa phương 2 cấp từ 01/7/2025"
+    muc_do: "nghiêm trọng"
+
+  - ten_cu: "Phòng Văn hóa và Thông tin"
+    tinh_trang: "đã giải thể cùng cấp huyện"
+    tu_ngay: "2025-07-01"
+    thay_the_bang: "bộ phận chuyên môn của Ủy ban nhân dân phường"
+    can_cu: "Tổ chức chính quyền địa phương 2 cấp từ 01/7/2025"
+    muc_do: "nghiêm trọng"
+
+  - ten_cu: "Phòng Lao động - Thương binh và Xã hội"
+    tinh_trang: "đã giải thể cùng cấp huyện"
+    tu_ngay: "2025-07-01"
+    thay_the_bang: "bộ phận chuyên môn của Ủy ban nhân dân phường"
+    can_cu: "Tổ chức chính quyền địa phương 2 cấp từ 01/7/2025"
+    muc_do: "nghiêm trọng"
+
+  - ten_cu: "Phòng Quản lý đô thị"
+    tinh_trang: "đã giải thể cùng cấp huyện"
+    tu_ngay: "2025-07-01"
+    thay_the_bang: "bộ phận chuyên môn của Ủy ban nhân dân phường"
+    can_cu: "Tổ chức chính quyền địa phương 2 cấp từ 01/7/2025"
+    muc_do: "nghiêm trọng"
+
+  - ten_cu: "Phòng Tài nguyên và Môi trường"
+    tinh_trang: "đã giải thể cùng cấp huyện"
+    tu_ngay: "2025-07-01"
+    thay_the_bang: "Sở Nông nghiệp và Môi trường"
+    can_cu: "Tổ chức chính quyền địa phương 2 cấp từ 01/7/2025"
+    muc_do: "nghiêm trọng"
+
+  - ten_cu: "Chi cục Thuế thị xã Đông Triều"
+    tinh_trang: "đã sắp xếp lại"
+    tu_ngay: "2025-07-01"
+    thay_the_bang: "Chi cục Thuế khu vực theo mô hình mới"
+    can_cu: "Sắp xếp lại tổ chức ngành thuế"
+    muc_do: "cần sửa"
+
+# -----------------------------------------------------------------------------
+# TỪ NGỮ ĐƯỢC PHÉP DÙNG — TRÁNH BÁO NHẦM CHÍNH TẢ
+# Phường bổ sung dần trong quá trình sử dụng.
+# -----------------------------------------------------------------------------
+tu_dien_rieng:
+  - "Đông Triều"
+  - "Quảng Ninh"
+  - "Yên Tử"
+  - "Mạo Khê"
+  - "Hoàng Quế"
+  - "Bình Khê"
+  - "An Sinh"
+  - "Tràng Lương"
+  - "Nguyễn Huệ"
+  - "Thủy An"
+  - "Kinh Môn"
+  - "Uông Bí"
+  - "Hạ Long"
+  - "công chức"
+  - "viên chức"
+  - "thể thức"
+  - "văn thư"
+  - "lưu trữ"
+  - "một cửa"
+  - "liên thông"
+  - "cải cách hành chính"
+  - "chuyển đổi số"

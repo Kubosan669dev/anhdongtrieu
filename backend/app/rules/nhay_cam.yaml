@@ -1,0 +1,97 @@
+# =============================================================================
+# NHÓM E — DẤU ĐỘ MẬT VÀ DỮ LIỆU CÁ NHÂN
+#
+# Vì hệ thống KHÔNG gửi dữ liệu ra ngoài, mục đích của nhóm này khác với
+# thiết kế ban đầu: không còn là để chặn gửi ra API, mà là để **nhắc người
+# soạn thảo** trước khi họ gửi văn bản đi nơi khác, đăng lên cổng thông tin,
+# hoặc gửi kèm thư điện tử.
+#
+# Căn cứ: Luật Bảo vệ bí mật nhà nước 2018; Nghị định 13/2023/NĐ-CP về bảo vệ
+# dữ liệu cá nhân.
+# =============================================================================
+
+do_mat:
+  # Dấu chỉ độ mật, theo Luật Bảo vệ bí mật nhà nước
+  cac_muc:
+    - tu_khoa: "TUYỆT MẬT"
+      muc_do: "nghiêm trọng"
+    - tu_khoa: "TỐI MẬT"
+      muc_do: "nghiêm trọng"
+    - tu_khoa: "MẬT"
+      muc_do: "nghiêm trọng"
+  # Chỉ tính là dấu độ mật khi đứng riêng thành một cụm viết hoa,
+  # tránh bắt nhầm các từ như "bí mật", "mật độ", "cơ mật"
+  mau_nhan_dien: '(?:^|[\s\[\(])(TUYỆT MẬT|TỐI MẬT|MẬT)(?:$|[\s\]\).,;])'
+  bo_qua_khi_nam_trong:
+    - "bí mật"
+    - "mật độ"
+    - "cơ mật"
+    - "bảo mật"
+    - "mật khẩu"
+    - "họp kín"
+    - "danh mục bí mật nhà nước"
+
+du_lieu_ca_nhan:
+  - ma: "cccd"
+    ten: "Số căn cước công dân"
+    mau: '\b\d{12}\b'
+    tu_khoa_ngu_canh: ["căn cước", "cccd", "cmnd", "chứng minh", "định danh"]
+    muc_do: "cần sửa"
+    muc_do_khong_ngu_canh: "nhắc nhở"
+    goi_y: "Cân nhắc che bớt, ví dụ 001*********, khi văn bản được gửi ra ngoài hoặc đăng công khai."
+
+  - ma: "cmnd_cu"
+    ten: "Số chứng minh nhân dân"
+    mau: '\b\d{9}\b'
+    tu_khoa_ngu_canh: ["chứng minh nhân dân", "cmnd", "cmt"]
+    muc_do: "cần sửa"
+    muc_do_khong_ngu_canh: null   # 9 chữ số quá dễ trùng, chỉ báo khi có ngữ cảnh
+    goi_y: "Cân nhắc che bớt khi văn bản được gửi ra ngoài."
+
+  - ma: "dien_thoai"
+    ten: "Số điện thoại"
+    mau: '\b(?:\+84|0)(?:3|5|7|8|9)\d{8}\b'
+    tu_khoa_ngu_canh: ["điện thoại", "sđt", "số dt", "liên hệ", "hotline"]
+    muc_do: "nhắc nhở"
+    muc_do_khong_ngu_canh: "nhắc nhở"
+    goi_y: "Số điện thoại của cán bộ đầu mối thì giữ được. Số điện thoại của công dân thì nên che."
+
+  - ma: "tai_khoan"
+    ten: "Số tài khoản ngân hàng"
+    mau: '\b\d{8,19}\b'
+    tu_khoa_ngu_canh: ["số tài khoản", "stk", "tài khoản số", "ngân hàng"]
+    muc_do: "nghiêm trọng"
+    muc_do_khong_ngu_canh: null
+    goi_y: "Số tài khoản không nên xuất hiện trong văn bản gửi rộng rãi. Đưa vào phụ lục gửi riêng."
+
+  - ma: "ma_so_thue"
+    ten: "Mã số thuế"
+    mau: '\b\d{10}(?:-\d{3})?\b'
+    tu_khoa_ngu_canh: ["mã số thuế", "mst"]
+    muc_do: "nhắc nhở"
+    muc_do_khong_ngu_canh: null
+    goi_y: "Mã số thuế doanh nghiệp là thông tin công khai, giữ được. Của cá nhân thì nên che."
+
+  - ma: "thu_dien_tu"
+    ten: "Địa chỉ thư điện tử"
+    mau: '\b[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}\b'
+    tu_khoa_ngu_canh: ["email", "thư điện tử", "hộp thư"]
+    muc_do: "nhắc nhở"
+    muc_do_khong_ngu_canh: "nhắc nhở"
+    goi_y: "Thư điện tử công vụ thì giữ được. Thư cá nhân của công dân thì nên che."
+
+  - ma: "ngay_sinh"
+    ten: "Ngày tháng năm sinh"
+    mau: '(?:sinh ngày|ngày sinh|sinh năm)\s*:?\s*\d{1,2}[/-]\d{1,2}[/-]\d{4}'
+    tu_khoa_ngu_canh: []
+    muc_do: "nhắc nhở"
+    muc_do_khong_ngu_canh: "nhắc nhở"
+    goi_y: "Ngày sinh là dữ liệu cá nhân cơ bản theo Nghị định 13/2023/NĐ-CP."
+
+# Khoảng cách tối đa (số ký tự) giữa từ khóa ngữ cảnh và dãy số
+# để coi là chúng thuộc về nhau
+khoang_cach_ngu_canh: 60
+
+# Số lần tối đa báo cùng một loại dữ liệu cá nhân trước khi gộp lại.
+# Đơn của công dân có thể có hàng chục số căn cước, không cần liệt kê hết.
+nguong_gop: 3

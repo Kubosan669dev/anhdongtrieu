@@ -1,0 +1,310 @@
+# =============================================================================
+# NHÓM D — CĂN CỨ CÒN THIẾU
+#
+# File này có HAI PHẦN, mức độ chắc chắn khác hẳn nhau. Đừng trộn chúng vào
+# nhau khi đọc kết quả:
+#
+#   1. `theo_loai_van_ban` — suy ra được từ quy định về thể thức và từ chính
+#      cấu trúc của loại văn bản. Ví dụ: một Quyết định cá biệt mà không có
+#      dòng căn cứ nào thì chắc chắn thiếu. Phần này báo ở mức "cần sửa" trở
+#      lên vì có căn cứ quy định dẫn được.
+#
+#   2. `linh_vuc` — bảng GỢI Ý: văn bản thuộc lĩnh vực này thì thường viện
+#      dẫn những văn bản gốc nào. Phần này KHÔNG phải quy định. Nó là kinh
+#      nghiệm nghiệp vụ được ghi lại. Vì vậy mọi kết luận từ phần 2 đều báo ở
+#      mức "nhắc nhở" và luôn kèm cờ cần người xác nhận.
+#
+# NGUYÊN TẮC AN TOÀN CỦA NHÓM D — đọc kỹ trước khi sửa file này:
+#
+#   THIẾU TRONG BẢNG GỢI Ý  ≠  VĂN BẢN SAI.
+#
+#   Một tờ trình về đất đai hoàn toàn có thể không cần viện dẫn Luật Đất đai,
+#   nếu nó chỉ xin kinh phí chứ không quyết định quyền sử dụng đất. Máy không
+#   đọc được ý định của người soạn. Cho nên phần 2 chỉ được phép NHẮC, tuyệt
+#   đối không được kết luận là lỗi.
+#
+#   Sai lầm nguy hiểm nhất ở nhóm này là nhắc quá nhiều. Người dùng thấy 12
+#   dòng "có thể thiếu căn cứ" trên một văn bản đúng thì lần sau họ bỏ qua cả
+#   những cảnh báo thật. Vì vậy: mỗi lĩnh vực chỉ liệt kê văn bản GỐC, không
+#   liệt kê thông tư hướng dẫn; và mỗi lượt kiểm tra chỉ nhắc tối đa
+#   `so_goi_y_toi_da` dòng.
+#
+# TRẠNG THÁI KIỂM CHỨNG
+#   Toàn bộ phần `linh_vuc` hiện ở trạng thái CHƯA KIỂM CHỨNG
+#   (`da_kiem_chung: false`). Số ký hiệu và tên gọi do hệ thống ghi sẵn để
+#   phường có cái mà bắt đầu, KHÔNG phải do văn thư của phường xác nhận.
+#   Văn thư cần đối chiếu với bản gốc rồi mới chuyển cờ sang true.
+#
+#   Riêng ngành luật thay đổi liên tục sau khi bỏ cấp huyện từ 01/7/2025 —
+#   một số luật gốc đã được thay bằng luật mới. Chỗ nào hệ thống không chắc
+#   số ký hiệu thì cố ý BỎ TRỐNG `so_ky_hieu` và chỉ khớp theo tên, thà khớp
+#   rộng còn hơn ghi một con số sai vào đầu người dùng.
+# =============================================================================
+
+thong_tin:
+  ten: "Bảng căn cứ tối thiểu theo loại văn bản và theo lĩnh vực"
+  da_kiem_chung: false
+  nguoi_soan: "chưa có — cần văn thư của phường rà lại"
+  ngay_soan: "2026-08-13"
+  so_goi_y_toi_da: 3
+
+# -----------------------------------------------------------------------------
+# PHẦN 1 — YÊU CẦU THEO LOẠI VĂN BẢN
+#
+# `khop_ten_loai` so với dòng tên loại văn bản (đã bỏ dấu, viết hoa).
+# -----------------------------------------------------------------------------
+theo_loai_van_ban:
+  - khop_ten_loai: ["QUYET DINH"]
+    ten_hien_thi: "Quyết định"
+
+    # Quyết định cá biệt luôn phải mở đầu bằng chuỗi "Căn cứ ...". Không có
+    # dòng nào thì không phải là chuyện thiếu sót nhỏ, mà là sai cấu trúc.
+    bat_buoc_co_phan_can_cu: true
+    muc_do_thieu_phan_can_cu: "nghiêm trọng"
+
+    yeu_cau:
+      - ma: "tham_quyen"
+        ten: "Căn cứ về thẩm quyền"
+        # Cố ý khớp theo TÊN chứ không theo số ký hiệu: Luật Tổ chức chính
+        # quyền địa phương đã được thay mới khi bỏ cấp huyện, số ký hiệu của
+        # bản đang có hiệu lực cần văn thư điền vào.
+        tu_khoa: ["Luật Tổ chức chính quyền địa phương"]
+        muc_do: "cần sửa"
+        giai_thich: >-
+          Quyết định phải dẫn được văn bản trao thẩm quyền cho người ký.
+          Thiếu căn cứ này thì người nhận không biết vì sao Ủy ban nhân dân
+          phường có quyền quyết định việc đang nêu.
+        goi_y: >-
+          Bổ sung dòng "Căn cứ Luật Tổ chức chính quyền địa phương ...;" vào
+          đầu phần căn cứ. Hỏi văn thư số ký hiệu của bản đang có hiệu lực.
+
+      - ma: "de_nghi"
+        ten: "Dòng đề nghị"
+        # "Theo đề nghị của ..." là dòng khép lại chuỗi căn cứ ở quyết định
+        # cá biệt. Nó cho biết việc này do ai tham mưu.
+        tu_khoa: ["Theo đề nghị của", "Xét đề nghị của", "Theo tờ trình của"]
+        muc_do: "cần sửa"
+        giai_thich: >-
+          Phần căn cứ của Quyết định thiếu dòng cho biết ai là người tham mưu
+          việc này.
+        goi_y: >-
+          Thêm dòng "Theo đề nghị của ..." ngay trước phần QUYẾT ĐỊNH,
+          ghi rõ bộ phận hoặc công chức đã trình.
+
+  - khop_ten_loai: ["KE HOACH", "PHUONG AN", "DE AN"]
+    ten_hien_thi: "Kế hoạch, Phương án, Đề án"
+    bat_buoc_co_phan_can_cu: false
+    yeu_cau:
+      - ma: "van_ban_chi_dao"
+        ten: "Văn bản chỉ đạo hoặc kế hoạch của cấp trên"
+        tu_khoa:
+          ["Thực hiện", "Căn cứ Kế hoạch", "Căn cứ Công văn", "Căn cứ Quyết định"]
+        muc_do: "nhắc nhở"
+        giai_thich: >-
+          Kế hoạch của phường thường triển khai một văn bản chỉ đạo của cấp
+          trên. Không thấy dòng nào dẫn văn bản đó.
+        goi_y: >-
+          Nếu kế hoạch này triển khai theo chỉ đạo của cấp trên, nêu rõ văn
+          bản chỉ đạo ở đầu. Nếu là kế hoạch tự phường đặt ra thì bỏ qua nhắc
+          nhở này.
+
+# -----------------------------------------------------------------------------
+# PHẦN 2 — GỢI Ý CĂN CỨ THEO LĨNH VỰC   (CHƯA KIỂM CHỨNG)
+#
+# Cách nhận diện lĩnh vực: đếm số TỪ KHÓA KHÁC NHAU xuất hiện trong trích yếu
+# và nội dung. Phải đủ `so_tu_khoa_toi_thieu` từ khóa khác nhau mới coi là
+# thuộc lĩnh vực đó. Đặt ngưỡng 2 là có chủ ý: một từ đơn lẻ như "đất" xuất
+# hiện trong "đất nước" hay "thực đất" sẽ không đủ để kích hoạt.
+#
+# `trong_trich_yeu_thi_du_1`: từ khóa nằm ngay trong trích yếu thì chỉ cần 1
+# là đủ, vì trích yếu là chỗ nói thẳng văn bản này về việc gì.
+# -----------------------------------------------------------------------------
+linh_vuc:
+  - ma: "dat_dai"
+    ten: "Đất đai"
+    so_tu_khoa_toi_thieu: 2
+    tu_khoa:
+      - "quyền sử dụng đất"
+      - "giấy chứng nhận quyền sử dụng"
+      - "thu hồi đất"
+      - "giao đất"
+      - "cho thuê đất"
+      - "chuyển mục đích sử dụng đất"
+      - "bồi thường giải phóng mặt bằng"
+      - "thửa đất"
+      - "bản đồ địa chính"
+    can_cu_thuong_dung:
+      - ten_goi: "Luật Đất đai"
+        so_ky_hieu: "31/2024/QH15"
+        vai_tro: "luật gốc của lĩnh vực"
+        tu_khoa_nhan_dien: ["Luật Đất đai"]
+
+  - ma: "ho_tich"
+    ten: "Hộ tịch"
+    so_tu_khoa_toi_thieu: 2
+    tu_khoa:
+      - "khai sinh"
+      - "khai tử"
+      - "kết hôn"
+      - "hộ tịch"
+      - "giám hộ"
+      - "nhận cha mẹ con"
+      - "cải chính hộ tịch"
+      - "trích lục"
+    can_cu_thuong_dung:
+      - ten_goi: "Luật Hộ tịch"
+        so_ky_hieu: "60/2014/QH13"
+        vai_tro: "luật gốc của lĩnh vực"
+        tu_khoa_nhan_dien: ["Luật Hộ tịch"]
+      - ten_goi: "Nghị định 123/2015/NĐ-CP quy định chi tiết Luật Hộ tịch"
+        so_ky_hieu: "123/2015/NĐ-CP"
+        vai_tro: "nghị định hướng dẫn"
+        tu_khoa_nhan_dien: ["123/2015"]
+
+  - ma: "chung_thuc"
+    ten: "Chứng thực, bản sao"
+    so_tu_khoa_toi_thieu: 2
+    tu_khoa:
+      - "chứng thực"
+      - "bản sao từ sổ gốc"
+      - "chứng thực chữ ký"
+      - "chứng thực hợp đồng"
+      - "sao y bản chính"
+    can_cu_thuong_dung:
+      - ten_goi: "Nghị định 23/2015/NĐ-CP về cấp bản sao và chứng thực"
+        so_ky_hieu: "23/2015/NĐ-CP"
+        vai_tro: "nghị định gốc của lĩnh vực"
+        tu_khoa_nhan_dien: ["23/2015"]
+
+  - ma: "xay_dung"
+    ten: "Xây dựng, trật tự đô thị"
+    so_tu_khoa_toi_thieu: 2
+    tu_khoa:
+      - "giấy phép xây dựng"
+      - "trật tự xây dựng"
+      - "công trình xây dựng"
+      - "xây dựng không phép"
+      - "sai phép"
+      - "cấp phép xây dựng"
+    can_cu_thuong_dung:
+      - ten_goi: "Luật Xây dựng"
+        so_ky_hieu: "50/2014/QH13"
+        vai_tro: "luật gốc của lĩnh vực"
+        tu_khoa_nhan_dien: ["Luật Xây dựng"]
+
+  - ma: "khieu_nai_to_cao"
+    ten: "Khiếu nại, tố cáo"
+    so_tu_khoa_toi_thieu: 2
+    tu_khoa:
+      - "khiếu nại"
+      - "tố cáo"
+      - "giải quyết đơn"
+      - "thụ lý đơn"
+      - "đối thoại với người khiếu nại"
+      - "quyết định giải quyết khiếu nại"
+    can_cu_thuong_dung:
+      - ten_goi: "Luật Khiếu nại"
+        so_ky_hieu: "02/2011/QH13"
+        vai_tro: "luật gốc — dùng khi việc là khiếu nại"
+        tu_khoa_nhan_dien: ["Luật Khiếu nại"]
+      - ten_goi: "Luật Tố cáo"
+        so_ky_hieu: "25/2018/QH14"
+        vai_tro: "luật gốc — dùng khi việc là tố cáo"
+        tu_khoa_nhan_dien: ["Luật Tố cáo"]
+
+  - ma: "xu_phat_hanh_chinh"
+    ten: "Xử lý vi phạm hành chính"
+    so_tu_khoa_toi_thieu: 2
+    tu_khoa:
+      - "vi phạm hành chính"
+      - "xử phạt"
+      - "biên bản vi phạm"
+      - "cưỡng chế thi hành"
+      - "biện pháp khắc phục hậu quả"
+      - "tình tiết tăng nặng"
+    can_cu_thuong_dung:
+      - ten_goi: "Luật Xử lý vi phạm hành chính"
+        so_ky_hieu: "15/2012/QH13"
+        vai_tro: "luật gốc của lĩnh vực"
+        tu_khoa_nhan_dien: ["Luật Xử lý vi phạm hành chính", "Luật XLVPHC"]
+
+  - ma: "cu_tru"
+    ten: "Cư trú"
+    so_tu_khoa_toi_thieu: 2
+    tu_khoa:
+      - "đăng ký thường trú"
+      - "tạm trú"
+      - "cư trú"
+      - "nơi thường trú"
+      - "xác nhận nơi cư trú"
+    can_cu_thuong_dung:
+      - ten_goi: "Luật Cư trú"
+        so_ky_hieu: "68/2020/QH14"
+        vai_tro: "luật gốc của lĩnh vực"
+        tu_khoa_nhan_dien: ["Luật Cư trú"]
+
+  - ma: "ngan_sach"
+    ten: "Ngân sách, tài chính"
+    so_tu_khoa_toi_thieu: 2
+    tu_khoa:
+      - "dự toán ngân sách"
+      - "quyết toán ngân sách"
+      - "chi ngân sách"
+      - "kinh phí thực hiện"
+      - "nguồn ngân sách phường"
+      - "phân bổ dự toán"
+    can_cu_thuong_dung:
+      # Số ký hiệu bỏ trống có chủ ý: Luật Ngân sách nhà nước đã được sửa
+      # trong đợt cải cách chính quyền hai cấp, hệ thống không chắc bản nào
+      # đang có hiệu lực. Khớp theo tên để không ghi số sai.
+      - ten_goi: "Luật Ngân sách nhà nước"
+        so_ky_hieu: null
+        vai_tro: "luật gốc của lĩnh vực"
+        tu_khoa_nhan_dien: ["Luật Ngân sách nhà nước"]
+
+  - ma: "thi_dua_khen_thuong"
+    ten: "Thi đua, khen thưởng"
+    so_tu_khoa_toi_thieu: 2
+    tu_khoa:
+      - "khen thưởng"
+      - "thi đua"
+      - "giấy khen"
+      - "danh hiệu thi đua"
+      - "tặng thưởng"
+    can_cu_thuong_dung:
+      - ten_goi: "Luật Thi đua, khen thưởng"
+        so_ky_hieu: "06/2022/QH15"
+        vai_tro: "luật gốc của lĩnh vực"
+        tu_khoa_nhan_dien: ["Luật Thi đua"]
+
+  - ma: "tro_giup_xa_hoi"
+    ten: "Trợ giúp xã hội, giảm nghèo"
+    so_tu_khoa_toi_thieu: 2
+    tu_khoa:
+      - "trợ cấp xã hội"
+      - "hộ nghèo"
+      - "hộ cận nghèo"
+      - "bảo trợ xã hội"
+      - "người có công"
+      - "trợ giúp xã hội"
+    can_cu_thuong_dung:
+      - ten_goi: "Nghị định 20/2021/NĐ-CP về chính sách trợ giúp xã hội"
+        so_ky_hieu: "20/2021/NĐ-CP"
+        vai_tro: "nghị định gốc của lĩnh vực"
+        tu_khoa_nhan_dien: ["20/2021"]
+
+  - ma: "van_thu_luu_tru"
+    ten: "Công tác văn thư, lưu trữ"
+    so_tu_khoa_toi_thieu: 2
+    tu_khoa:
+      - "công tác văn thư"
+      - "lưu trữ hồ sơ"
+      - "thể thức văn bản"
+      - "quản lý văn bản đi"
+      - "quản lý văn bản đến"
+      - "lập hồ sơ công việc"
+    can_cu_thuong_dung:
+      - ten_goi: "Nghị định 30/2020/NĐ-CP về công tác văn thư"
+        so_ky_hieu: "30/2020/NĐ-CP"
+        vai_tro: "nghị định gốc của lĩnh vực"
+        tu_khoa_nhan_dien: ["30/2020"]

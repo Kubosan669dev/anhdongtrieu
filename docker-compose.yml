@@ -1,0 +1,63 @@
+services:
+  backend:
+    build:
+      context: ./backend
+    container_name: trolyvb-backend
+    ports:
+      - "8000:8000"
+    volumes:
+      # Gắn mã nguồn để sửa file là server tự nạp lại, không phải dựng lại ảnh
+      - ./backend/app:/srv/app
+      # Bài thử cũng phải gắn vào. Thiếu dòng này thì sửa bài thử xong chạy
+      # vẫn ra kết quả cũ mà không báo lỗi gì — mất công dò rất lâu.
+      - ./backend/tests:/srv/tests
+      - ./data:/srv/data
+    environment:
+      TROLYVB_MOI_TRUONG: phat-trien
+      # Dùng PostgreSQL đã cài sẵn trên máy thay vì chạy thêm một bản trong Docker.
+      # host.docker.internal trỏ về chính máy chủ đang chạy Docker.
+      TROLYVB_CSDL_URL: postgresql://postgres:postgres@host.docker.internal:5432/trolyvb
+      TROLYVB_THU_MUC_DU_LIEU: /srv/data
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+    command: uvicorn app.main:app --host 0.0.0.0 --port 8000 --reload
+    restart: unless-stopped
+
+  frontend:
+    build:
+      context: ./frontend
+    container_name: trolyvb-frontend
+    ports:
+      - "3000:3000"
+    volumes:
+      - ./frontend:/srv
+      - /srv/node_modules
+      - /srv/.next
+    environment:
+      # KHÔNG đặt NEXT_PUBLIC_API_URL ở đây.
+      #
+      # Để trống thì trình duyệt tự lấy đúng tên máy đang phục vụ trang rồi
+      # đổi sang cổng 8000. Nhờ vậy mở bằng http://localhost:3000 hay bằng
+      # http://192.168.1.50:3000 đều chạy, không phải sửa cấu hình khi mang
+      # lên máy chủ của phường.
+      #
+      # Ghi cứng localhost vào đây là hỏng ngay khi người dùng mở từ máy khác:
+      # trình duyệt sẽ gọi vào chính máy của họ chứ không phải máy chủ.
+      #
+      # Chỉ đặt biến này khi backend nằm ở MỘT MÁY KHÁC với frontend:
+      #   NEXT_PUBLIC_API_URL: http://192.168.1.51:8000
+      #
+      # Tắt gửi dữ liệu đo đạc của Next.js ra ngoài.
+      # Bắt buộc: cả hệ thống cam kết không có gì rời khỏi máy chủ phường.
+      NEXT_TELEMETRY_DISABLED: "1"
+      # Buộc Next.js dò file theo chu kỳ thay vì chờ hệ điều hành báo.
+      #
+      # Mã nguồn nằm trên ổ Windows, gắn vào container Linux. Sự kiện thay đổi
+      # file KHÔNG truyền qua được ranh giới đó, nên sửa file xong trang vẫn
+      # phục vụ bản cũ mà không báo lỗi gì — mất công dò y hệt vụ thư mục
+      # tests không được gắn.
+      WATCHPACK_POLLING: "true"
+      CHOKIDAR_USEPOLLING: "true"
+    depends_on:
+      - backend
+    restart: unless-stopped

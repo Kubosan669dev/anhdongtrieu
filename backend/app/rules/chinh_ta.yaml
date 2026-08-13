@@ -1,0 +1,434 @@
+# =============================================================================
+# NHÓM B — CHÍNH TẢ VÀ HÀNH VĂN
+#
+# Nguyên tắc: THÀ BỎ SÓT CÒN HƠN BÁO NHẦM.
+# Một công cụ báo nhầm vài lần là người dùng tắt luôn tính năng, và khi đó
+# nó bỏ sót 100%. Vì vậy bảng vần dưới đây cố ý để RỘNG, và mọi cảnh báo ở
+# tầng âm tiết đều gắn cờ "cần người xác nhận".
+# =============================================================================
+
+# -----------------------------------------------------------------------------
+# 1. CẤU TRÚC ÂM TIẾT
+# -----------------------------------------------------------------------------
+# Lưu ý khi sửa hai bảng dưới: MỌI giá trị phải đặt trong nháy đơn.
+# Không đặt nháy thì các mục như 'on', 'no', 'off' bị YAML hiểu thành
+# giá trị đúng/sai chứ không phải chuỗi, và bộ kiểm tra sẽ hỏng.
+am_dau:
+  ['b', 'c', 'ch', 'd', 'đ', 'g', 'gh', 'gi', 'h', 'k', 'kh', 'l', 'm',
+   'n', 'ng', 'ngh', 'nh', 'p', 'ph', 'qu', 'r', 's', 't', 'th', 'tr',
+   'v', 'x']
+
+# Bảng vần tiếng Việt (không mang dấu thanh).
+# Thiếu một vần ở đây sẽ làm báo nhầm MỌI từ dùng vần đó — khi bổ sung
+# từ mới cho hệ thống, kiểm tra bảng này trước.
+van:
+  # nguyên âm a
+  - 'a'
+  - 'ac'
+  - 'ach'
+  - 'ai'
+  - 'am'
+  - 'an'
+  - 'ang'
+  - 'anh'
+  - 'ao'
+  - 'ap'
+  - 'at'
+  - 'au'
+  - 'ay'
+  # nguyên âm ă
+  - 'ăc'
+  - 'ăm'
+  - 'ăn'
+  - 'ăng'
+  - 'ăp'
+  - 'ăt'
+  # nguyên âm â
+  - 'âc'
+  - 'âm'
+  - 'ân'
+  - 'âng'
+  - 'âp'
+  - 'ât'
+  - 'âu'
+  - 'ây'
+  # nguyên âm e
+  - 'e'
+  - 'ec'
+  - 'em'
+  - 'en'
+  - 'eng'
+  - 'eo'
+  - 'ep'
+  - 'et'
+  # nguyên âm ê
+  - 'ê'
+  - 'êch'
+  - 'êm'
+  - 'ên'
+  - 'ênh'
+  - 'êp'
+  - 'êt'
+  - 'êu'
+  # nguyên âm i
+  - 'i'
+  - 'ia'
+  - 'ich'
+  - 'im'
+  - 'in'
+  - 'inh'
+  - 'ip'
+  - 'it'
+  - 'iu'
+  # nguyên âm đôi iê
+  - 'iêc'
+  - 'iêm'
+  - 'iên'
+  - 'iêng'
+  - 'iêp'
+  - 'iêt'
+  - 'iêu'
+  # nguyên âm o
+  - 'o'
+  - 'oc'
+  - 'oi'
+  - 'om'
+  - 'on'
+  - 'ong'
+  - 'op'
+  - 'ot'
+  - 'ooc'
+  - 'oong'
+  # âm đệm o + nguyên âm
+  - 'oa'
+  - 'oac'
+  - 'oach'
+  - 'oai'
+  - 'oam'
+  - 'oan'
+  - 'oang'
+  - 'oanh'
+  - 'oao'
+  - 'oap'
+  - 'oat'
+  - 'oay'
+  - 'oă'
+  - 'oăc'
+  - 'oăm'
+  - 'oăn'
+  - 'oăng'
+  - 'oăt'
+  - 'oe'
+  - 'oem'
+  - 'oen'
+  - 'oeo'
+  - 'oet'
+  # nguyên âm ô
+  - 'ô'
+  - 'ôc'
+  - 'ôi'
+  - 'ôm'
+  - 'ôn'
+  - 'ông'
+  - 'ôp'
+  - 'ôt'
+  # nguyên âm ơ
+  - 'ơ'
+  - 'ơi'
+  - 'ơm'
+  - 'ơn'
+  - 'ơp'
+  - 'ơt'
+  # nguyên âm u
+  - 'u'
+  - 'ua'
+  - 'uc'
+  - 'ui'
+  - 'um'
+  - 'un'
+  - 'ung'
+  - 'up'
+  - 'ut'
+  # âm đệm u + nguyên âm
+  - 'uâ'
+  - 'uân'
+  - 'uâng'
+  - 'uât'
+  - 'uây'
+  - 'uê'
+  - 'uêch'
+  - 'uên'
+  - 'uênh'
+  - 'uêt'
+  - 'uêu'
+  - 'uơ'
+  - 'uy'
+  - 'uya'
+  - 'uych'
+  - 'uyên'
+  - 'uyêt'
+  - 'uyn'
+  - 'uynh'
+  - 'uyp'
+  - 'uyt'
+  - 'uyu'
+  # nguyên âm đôi uô
+  - 'uôc'
+  - 'uôi'
+  - 'uôm'
+  - 'uôn'
+  - 'uông'
+  - 'uôt'
+  # nguyên âm ư
+  - 'ư'
+  - 'ưa'
+  - 'ưc'
+  - 'ưi'
+  - 'ưng'
+  - 'ưt'
+  - 'ưu'
+  # nguyên âm đôi ươ
+  - 'ươc'
+  - 'ươi'
+  - 'ươm'
+  - 'ươn'
+  - 'ương'
+  - 'ươp'
+  - 'ươt'
+  - 'ươu'
+  # nguyên âm y
+  # Nhóm này còn dùng cho các âm tiết bắt đầu bằng 'qu': khi đó chữ u
+  # đã thuộc về âm đầu nên phần vần chỉ còn y — 'quỳnh' = qu + ynh,
+  # 'quýt' = qu + yt, 'quỵch' = qu + ych. Bỏ sót nhóm này là báo sai
+  # toàn bộ các từ dạng đó.
+  - 'y'
+  - 'yêm'
+  - 'yên'
+  - 'yêng'
+  - 'yêt'
+  - 'yêu'
+  - 'ych'
+  - 'yn'
+  - 'ynh'
+  - 'yp'
+  - 'yt'
+  - 'yu'
+
+# -----------------------------------------------------------------------------
+# 2. BỎ QUA KHI KIỂM ÂM TIẾT
+# -----------------------------------------------------------------------------
+bo_qua:
+  # Cụm viết hoa toàn bộ từ 2 ký tự trở lên coi là viết tắt: UBND, HĐND, NĐ
+  viet_tat_hoa_toan_bo: true
+
+  # Viết tắt có chữ hoa xen chữ thường: TTr (Tờ trình), TTg (Thủ tướng),
+  # ThS, TSKH. Quy tắc nhận diện: có từ HAI chữ hoa trở lên.
+  # Danh từ riêng tiếng Việt chỉ có một chữ hoa ở đầu (Đông, Triều, Nguyễn)
+  # nên không bị quy tắc này bỏ sót.
+  viet_tat_hoa_xen_ke: true
+
+  # Số La Mã
+  so_la_ma: true
+  # Độ dài tối thiểu để xét — chữ 1 ký tự thường là mục a) b) c)
+  do_dai_toi_thieu: 2
+
+  # Từ nước ngoài và thuật ngữ hay xuất hiện trong văn bản hành chính
+  tu_nuoc_ngoai:
+    - email
+    - fax
+    - website
+    - internet
+    - online
+    - offline
+    - file
+    - server
+    - camera
+    - video
+    - logo
+    - poster
+    - banner
+    - marketing
+    - container
+    - module
+    - test
+    - covid
+    - vaccine
+    - polymer
+    - kilogram
+    - hecta
+    - kilomet
+    - megabyte
+    - gigabyte
+    - microsoft
+    - windows
+    - word
+    - excel
+    - google
+    - zalo
+    - facebook
+    - app
+    - web
+    - mail
+
+# -----------------------------------------------------------------------------
+# 3. QUY TẮC DẤU CÂU VÀ KHOẢNG TRẮNG
+#    Đây là nhóm lỗi phổ biến nhất trong văn bản thật, và kiểm tra được
+#    chính xác tuyệt đối — không có chuyện báo nhầm.
+# -----------------------------------------------------------------------------
+# Trường `thay_the` là chuỗi thay thế theo cú pháp biểu thức chính quy
+# (\1 là nhóm bắt số 1). Có `thay_the` thì chức năng tải file đã sửa xử lý
+# được; để trống thì chỉ báo lỗi, người dùng tự sửa.
+dau_cau:
+  - ma: "cach_truoc_dau"
+    mau: '\s+([,;:.!?])'
+    thay_the: '\1'
+    thong_bao: "Có khoảng trắng đứng trước dấu câu"
+    goi_y: "Bỏ khoảng trắng trước dấu phẩy, chấm, chấm phẩy, hai chấm."
+    muc_do: "nhắc nhở"
+
+  - ma: "thieu_cach_sau_dau"
+    mau: '([,;:])(?=[^\s\d])'
+    thay_the: '\1 '
+    thong_bao: "Thiếu khoảng trắng sau dấu câu"
+    goi_y: "Thêm một khoảng trắng sau dấu phẩy, chấm phẩy, hai chấm."
+    muc_do: "nhắc nhở"
+
+  - ma: "cach_doi"
+    mau: '[ ]{2,}'
+    thay_the: ' '
+    thong_bao: "Có hai khoảng trắng liền nhau trở lên"
+    goi_y: "Rút về một khoảng trắng. Muốn thụt đầu dòng thì dùng chức năng thụt lề của Word, không gõ nhiều dấu cách."
+    muc_do: "nhắc nhở"
+
+  - ma: "cach_sau_mo_ngoac"
+    mau: '\(\s+'
+    thay_the: '('
+    thong_bao: "Có khoảng trắng thừa ngay sau dấu mở ngoặc"
+    goi_y: "Bỏ khoảng trắng ngay sau dấu mở ngoặc."
+    muc_do: "nhắc nhở"
+
+  - ma: "cach_truoc_dong_ngoac"
+    mau: '\s+\)'
+    thay_the: ')'
+    thong_bao: "Có khoảng trắng thừa ngay trước dấu đóng ngoặc"
+    goi_y: "Bỏ khoảng trắng ngay trước dấu đóng ngoặc."
+    muc_do: "nhắc nhở"
+
+  - ma: "cham_lap"
+    mau: '\.{2}(?!\.)|\.{4,}'
+    thay_the: '…'
+    thong_bao: "Dấu chấm lặp không đúng"
+    goi_y: "Dấu chấm lửng viết đúng là ba dấu chấm liền nhau hoặc ký tự chấm lửng."
+    muc_do: "nhắc nhở"
+
+  # Không đặt `thay_the`: phải đọc ngữ cảnh mới biết đây là khoảng số
+  # hay là dấu gạch ngang dùng đúng chỗ.
+  - ma: "gach_ngang_sai"
+    mau: '\d\s*[—]\s*\d'
+    thong_bao: "Dùng dấu gạch ngang dài giữa hai số"
+    goi_y: "Khoảng số dùng dấu gạch nối ngắn, ví dụ 20-25 mm."
+    muc_do: "nhắc nhở"
+
+# -----------------------------------------------------------------------------
+# 4. LẶP TỪ
+#    Bắt được chính xác tuyệt đối. Rất hay gặp khi sửa văn bản nhiều lần.
+# -----------------------------------------------------------------------------
+lap_tu:
+  bat: true
+  muc_do: "cần sửa"
+  # Các từ được phép lặp hợp lệ trong tiếng Việt
+  cho_phep_lap:
+    - "rất"
+    - "nhà"
+    - "ba"
+    - "gì"
+    - "ai"
+    - "đâu"
+    - "sao"
+    - "này"
+    - "kia"
+    - "xa"
+    - "vừa"
+    - "càng"
+    - "nào"
+
+# -----------------------------------------------------------------------------
+# 5. THIẾU DẤU TIẾNG VIỆT
+#    Cụm chữ toàn ASCII nhưng khi thêm dấu lại thành từ hành chính quen thuộc
+#    thì gần như chắc chắn là gõ thiếu dấu.
+# -----------------------------------------------------------------------------
+thieu_dau:
+  bat: true
+  muc_do: "cần sửa"
+  do_dai_toi_thieu: 3
+  # Bảng tra: dạng không dấu -> dạng đúng.
+  # Chỉ đưa vào đây những từ mà dạng không dấu KHÔNG phải một từ hợp lệ khác.
+  bang_tra:
+    quyet dinh: "quyết định"
+    nghi dinh: "nghị định"
+    thong tu: "thông tư"
+    to trinh: "tờ trình"
+    van ban: "văn bản"
+    bao cao: "báo cáo"
+    ke hoach: "kế hoạch"
+    thong bao: "thông báo"
+    bien ban: "biên bản"
+    de nghi: "đề nghị"
+    thuc hien: "thực hiện"
+    trien khai: "triển khai"
+    kiem tra: "kiểm tra"
+    phe duyet: "phê duyệt"
+    hieu luc: "hiệu lực"
+    ngan sach: "ngân sách"
+    can cu: "căn cứ"
+    quy dinh: "quy định"
+    chinh phu: "Chính phủ"
+    nhan dan: "nhân dân"
+    cong chuc: "công chức"
+    vien chuc: "viên chức"
+    ho so: "hồ sơ"
+    cong dan: "công dân"
+    tai chinh: "tài chính"
+    dau tu: "đầu tư"
+    xay dung: "xây dựng"
+    giao duc: "giáo dục"
+    y te: "y tế"
+    moi truong: "môi trường"
+    an ninh: "an ninh"
+    trat tu: "trật tự"
+    kinh te: "kinh tế"
+    xa hoi: "xã hội"
+    cong tac: "công tác"
+    co quan: "cơ quan"
+    nhiem vu: "nhiệm vụ"
+    chuyen mon: "chuyên môn"
+    quan ly: "quản lý"
+    phat trien: "phát triển"
+    to chuc: "tổ chức"
+    hoat dong: "hoạt động"
+    dia phuong: "địa phương"
+    nguoi dan: "người dân"
+    giai quyet: "giải quyết"
+    tham quyen: "thẩm quyền"
+    tai san: "tài sản"
+    du toan: "dự toán"
+    dau thau: "đấu thầu"
+    mua sam: "mua sắm"
+
+# -----------------------------------------------------------------------------
+# 6. VIẾT HOA
+#    Nghị định 30/2020, Phụ lục II.
+# -----------------------------------------------------------------------------
+viet_hoa:
+  dau_cau_bat: true
+  muc_do: "nhắc nhở"
+  # Cụm bắt buộc viết hoa chữ đầu khi xuất hiện trong văn bản
+  bat_buoc_hoa:
+    - "Chính phủ"
+    - "Quốc hội"
+    - "Nhà nước"
+    - "Hiến pháp"
+    - "Thủ tướng"
+    - "Chủ tịch"
+    - "Bộ Chính trị"
+    - "Ban Chấp hành Trung ương"
